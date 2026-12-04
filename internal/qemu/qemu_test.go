@@ -133,7 +133,7 @@ func windowsJobSpec() Spec {
 
 func TestArgsWindowsJob(t *testing.T) {
 	got := strings.Join(Args(windowsJobSpec()), " ")
-	want := "-accel kvm -cpu host,hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time -machine q35 -smp 2 -m 2048 " +
+	want := "-accel kvm -cpu host,hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time,hv_vpindex,hv_synic,hv_stimer -machine q35 -smp 2 -m 2048 " +
 		"-drive if=pflash,format=raw,readonly=on,file=/fw/OVMF_CODE.fd " +
 		"-drive if=pflash,format=raw,file=/run/w/vars.fd " +
 		"-drive file=/run/w/overlay.qcow2,if=none,id=boot,format=qcow2 " +

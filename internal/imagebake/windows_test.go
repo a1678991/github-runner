@@ -154,6 +154,7 @@ func TestBakeWindows(t *testing.T) {
 		"ide-cd,drive=seed,bus=ide.1",             // Unattend.xml CD
 		"if=pflash,format=raw,readonly=on,file=" + filepath.Join(fw, "OVMF_CODE.fd"),
 		"hv_relaxed", // Hyper-V enlightenments
+		"hv_stimer",  // synthetic timers: idle guest stays idle
 	} {
 		if !strings.Contains(argv, want) {
 			t.Errorf("argv missing %q:\n%s", want, argv)

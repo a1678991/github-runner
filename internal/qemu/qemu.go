@@ -70,7 +70,12 @@ type Spec struct {
 func Args(s Spec) []string {
 	cpu := "host"
 	if s.HyperV {
-		cpu += ",hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time"
+		// hv_stimer is what keeps an idle Windows guest idle: without
+		// synthetic timers Windows falls back to the HPET/RTC and burns
+		// about half a host core per VM while waiting for a job. QEMU
+		// refuses hv_stimer without hv_synic and hv_time, and hv_synic
+		// without hv_vpindex.
+		cpu += ",hv_relaxed,hv_vapic,hv_spinlocks=0x1fff,hv_time,hv_vpindex,hv_synic,hv_stimer"
 	}
 	args := []string{
 		"-accel", "kvm",
