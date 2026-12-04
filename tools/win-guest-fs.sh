@@ -19,6 +19,9 @@ loaded_nbd=
 loaded_ntfs3=
 
 cleanup() {
+  # A failing command exits the script from inside the mount, which umount
+  # would refuse as busy.
+  cd /
   mountpoint -q "$mnt" && umount "$mnt"
   [ -n "$dev" ] && qemu-nbd -d "$dev" >/dev/null
   rmdir "$mnt"
@@ -73,4 +76,3 @@ done
 mount -t ntfs3 -o ro "/dev/$part" "$mnt"
 cd "$mnt"
 bash -c "$command"
-cd /
