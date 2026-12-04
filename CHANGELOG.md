@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.7.0](https://github.com/a1678991/github-runner/compare/v0.6.1...v0.7.0) (2026-12-04)
+
+
+### Features
+
+* **bake:** preinstall Tauri and Chromium native dependencies ([#13](https://github.com/a1678991/github-runner/issues/13)) ([b1dadbc](https://github.com/a1678991/github-runner/commit/b1dadbc247419019d1c62c3ee9e293f0cdede895))
+* Windows job VMs on the qemu backend ([#14](https://github.com/a1678991/github-runner/issues/14)) ([de88f24](https://github.com/a1678991/github-runner/commit/de88f24cd4fd74d308a42a48d34f5079f7f65706))
+
+
+### Bug Fixes
+
+* **windows:** stop job VMs getting stuck after 72 idle hours ([#16](https://github.com/a1678991/github-runner/issues/16)) ([5860efe](https://github.com/a1678991/github-runner/commit/5860efea10445699f2f483a1f8747e11aa5110d3))
+
+
+### Performance Improvements
+
+* **windows:** enable Hyper-V synthetic timers for Windows guests ([#17](https://github.com/a1678991/github-runner/issues/17)) ([f95e501](https://github.com/a1678991/github-runner/commit/f95e5014f716d8733c2f351e8f3081b8ed8332cc))
+
 ## [0.6.1](https://github.com/a1678991/github-runner/compare/v0.6.0...v0.6.1) (2026-07-07)
 
 
